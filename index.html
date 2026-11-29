@@ -694,7 +694,8 @@
         <div class="loc-city-search-wrap">
           <i class="fas fa-magnifying-glass"></i>
           <input type="text" id="locModalCitySearch" placeholder="ابحث عن مدينتك (مثل: القاهرة، مكة، الرياض)..."
-            autocomplete="off" oninput="renderLocationModalCities(this.value)" />
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+            oninput="queueLocationModalCityFilter(this.value)" />
         </div>
         <div class="loc-city-list" id="locModalCityList"></div>
       </div>
@@ -1133,7 +1134,8 @@
               <div class="loc-city-search-wrap">
                 <i class="fas fa-magnifying-glass"></i>
                 <input type="text" id="prayerCitySearchInput" placeholder="اختر مدينة يدوياً (مثل: القاهرة، مكة، دبي)..."
-                  autocomplete="off" oninput="AdhanNative.renderSettingsCityList(this.value)" />
+                  autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                  oninput="AdhanNative.queueSettingsCityFilter(this.value)" />
               </div>
               <div class="prayer-city-chips" id="prayerCityResultsList"></div>
             </div>

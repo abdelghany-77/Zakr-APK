@@ -290,44 +290,110 @@
   ];
 
   const PRESET_CITIES = [
-    { id: "cairo", nameAr: "القاهرة", countryAr: "مصر", lat: 30.0444, lng: 31.2357, method: 5, aliases: "مصر القاهره cairo egypt" },
-    { id: "alexandria", nameAr: "الإسكندرية", countryAr: "مصر", lat: 31.2001, lng: 29.9187, method: 5, aliases: "اسكندريه alexandria egypt" },
-    { id: "giza", nameAr: "الجيزة", countryAr: "مصر", lat: 30.0131, lng: 31.2089, method: 5, aliases: "جيزه giza egypt" },
-    { id: "mansoura", nameAr: "المنصورة", countryAr: "مصر", lat: 31.0409, lng: 31.3785, method: 5, aliases: "منصوره mansoura" },
-    { id: "aswan", nameAr: "أسوان", countryAr: "مصر", lat: 24.0889, lng: 32.8998, method: 5, aliases: "اسوان aswan" },
-    { id: "makkah", nameAr: "مكة المكرمة", countryAr: "السعودية", lat: 21.4225, lng: 39.8262, method: 4, aliases: "مكه الحرم makkah mecca saudi" },
-    { id: "madinah", nameAr: "المدينة المنورة", countryAr: "السعودية", lat: 24.4672, lng: 39.6111, method: 4, aliases: "المدينه مدينه madinah medina" },
-    { id: "riyadh", nameAr: "الرياض", countryAr: "السعودية", lat: 24.7136, lng: 46.6753, method: 4, aliases: "رياض riyadh saudi" },
-    { id: "jeddah", nameAr: "جدة", countryAr: "السعودية", lat: 21.4858, lng: 39.1925, method: 4, aliases: "جده jeddah" },
-    { id: "dammam", nameAr: "الدمام", countryAr: "السعودية", lat: 26.4207, lng: 50.0888, method: 4, aliases: "دمام dammam" },
-    { id: "dubai", nameAr: "دبي", countryAr: "الإمارات", lat: 25.2048, lng: 55.2708, method: 16, aliases: "الامارات dubai uae" },
-    { id: "abudhabi", nameAr: "أبو ظبي", countryAr: "الإمارات", lat: 24.4539, lng: 54.3773, method: 16, aliases: "ابوظبي abu dhabi uae" },
-    { id: "kuwait", nameAr: "مدينة الكويت", countryAr: "الكويت", lat: 29.3759, lng: 47.9774, method: 9, aliases: "الكويت kuwait" },
-    { id: "doha", nameAr: "الدوحة", countryAr: "قطر", lat: 25.2854, lng: 51.531, method: 10, aliases: "دوحه قطر doha qatar" },
-    { id: "manama", nameAr: "المنامة", countryAr: "البحرين", lat: 26.2285, lng: 50.586, method: 8, aliases: "منامه البحرين manama bahrain" },
-    { id: "muscat", nameAr: "مسقط", countryAr: "عُمان", lat: 23.588, lng: 58.3829, method: 8, aliases: "عمان muscat oman" },
-    { id: "amman", nameAr: "عمّان", countryAr: "الأردن", lat: 31.9454, lng: 35.9284, method: 23, aliases: "عمان الاردن amman jordan" },
-    { id: "jerusalem", nameAr: "القدس", countryAr: "فلسطين", lat: 31.7683, lng: 35.2137, method: 23, aliases: "الاقصى فلسطين jerusalem palestine" },
-    { id: "gaza", nameAr: "غزة", countryAr: "فلسطين", lat: 31.5017, lng: 34.4668, method: 5, aliases: "غزه فلسطين gaza" },
-    { id: "damascus", nameAr: "دمشق", countryAr: "سوريا", lat: 33.5138, lng: 36.2765, method: 3, aliases: "سوريا damascus syria" },
-    { id: "beirut", nameAr: "بيروت", countryAr: "لبنان", lat: 33.8938, lng: 35.5018, method: 3, aliases: "لبنان beirut lebanon" },
-    { id: "baghdad", nameAr: "بغداد", countryAr: "العراق", lat: 33.3152, lng: 44.3661, method: 3, aliases: "العراق baghdad iraq" },
-    { id: "sanaa", nameAr: "صنعاء", countryAr: "اليمن", lat: 15.3694, lng: 44.191, method: 4, aliases: "اليمن sanaa yemen" },
-    { id: "khartoum", nameAr: "الخرطوم", countryAr: "السودان", lat: 15.5007, lng: 32.5599, method: 5, aliases: "السودان khartoum sudan" },
-    { id: "tripoli", nameAr: "طرابلس", countryAr: "ليبيا", lat: 32.8872, lng: 13.1913, method: 5, aliases: "ليبيا tripoli libya" },
-    { id: "tunis", nameAr: "تونس", countryAr: "تونس", lat: 36.8065, lng: 10.1815, method: 18, aliases: "تونس tunis tunisia" },
-    { id: "algiers", nameAr: "الجزائر", countryAr: "الجزائر", lat: 36.7538, lng: 3.0588, method: 19, aliases: "الجزائر algiers algeria" },
-    { id: "casablanca", nameAr: "الدار البيضاء", countryAr: "المغرب", lat: 33.5731, lng: -7.5898, method: 21, aliases: "المغرب كازابلانكا casablanca morocco" },
-    { id: "rabat", nameAr: "الرباط", countryAr: "المغرب", lat: 34.0209, lng: -6.8416, method: 21, aliases: "المغرب rabat morocco" },
-    { id: "istanbul", nameAr: "إسطنبول", countryAr: "تركيا", lat: 41.0082, lng: 28.9784, method: 13, aliases: "تركيا اسطنبول istanbul turkey" },
-    { id: "london", nameAr: "لندن", countryAr: "المملكة المتحدة", lat: 51.5074, lng: -0.1278, method: 3, aliases: "بريطانيا london uk" },
-    { id: "paris", nameAr: "باريس", countryAr: "فرنسا", lat: 48.8566, lng: 2.3522, method: 3, aliases: "فرنسا paris france" },
-    { id: "berlin", nameAr: "برلين", countryAr: "ألمانيا", lat: 52.52, lng: 13.405, method: 3, aliases: "المانيا berlin germany" },
-    { id: "newyork", nameAr: "نيويورك", countryAr: "الولايات المتحدة", lat: 40.7128, lng: -74.006, method: 2, aliases: "امريكا new york usa" },
-    { id: "toronto", nameAr: "تورنتو", countryAr: "كندا", lat: 43.6532, lng: -79.3832, method: 2, aliases: "كندا toronto canada" },
-    { id: "kualalumpur", nameAr: "كوالالمبور", countryAr: "ماليزيا", lat: 3.139, lng: 101.6869, method: 3, aliases: "ماليزيا kuala lumpur malaysia" },
-    { id: "jakarta", nameAr: "جاكرتا", countryAr: "إندونيسيا", lat: -6.2088, lng: 106.8456, method: 3, aliases: "اندونيسيا jakarta indonesia" },
-    { id: "karachi", nameAr: "كراتشي", countryAr: "باكستان", lat: 24.8607, lng: 67.0011, method: 1, aliases: "باكستان karachi pakistan" },
+    // ── مصر (جميع المحافظات والمدن الرئيسية) ──
+    { id: "cairo", nameAr: "القاهرة", countryAr: "مصر", lat: 30.0444, lng: 31.2357, method: 5, aliases: "مصر القاهره مدينه نصر المعادي مصر الجديدة حلوان الزمالك التجمع cairo egypt" },
+    { id: "alexandria", nameAr: "الإسكندرية", countryAr: "مصر", lat: 31.2001, lng: 29.9187, method: 5, aliases: "اسكندريه الاسكندريه عروس البحر alexandria egypt" },
+    { id: "giza", nameAr: "الجيزة", countryAr: "مصر", lat: 30.0131, lng: 31.2089, method: 5, aliases: "جيزه الجيزه الدقي الهرم فيصل امبابة الشيخ زايد giza egypt" },
+    { id: "october6", nameAr: "٦ أكتوبر", countryAr: "مصر", lat: 29.9285, lng: 30.9188, method: 5, aliases: "السادس من اكتوبر 6 اكتوبر اكتوبر الشيخ زايد october giza" },
+    { id: "mansoura", nameAr: "المنصورة", countryAr: "مصر", lat: 31.0409, lng: 31.3785, method: 5, aliases: "منصوره الدقهلية الدقهليه ميت غمر طلخا السنبلاوين mansoura dakahlia" },
+    { id: "tanta", nameAr: "طنطا", countryAr: "مصر", lat: 30.7865, lng: 31.0004, method: 5, aliases: "طنطا الغربية الغربيه كفر الزيات زفتى tanta gharbia" },
+    { id: "mahalla", nameAr: "المحلة الكبرى", countryAr: "مصر", lat: 30.9706, lng: 31.1669, method: 5, aliases: "المحله الكبري المحله الغربية mahalla el kubra gharbia" },
+    { id: "zagazig", nameAr: "الزقازيق", countryAr: "مصر", lat: 30.5877, lng: 31.502, method: 5, aliases: "زقازيق الزقازيق الشرقية الشرقيه بلبيس منيا القمح فاقوس zagazig sharqia" },
+    { id: "ramadan10", nameAr: "العاشر من رمضان", countryAr: "مصر", lat: 30.2981, lng: 31.7426, method: 5, aliases: "العاشر رمضان الشرقية 10th of ramadan" },
+    { id: "banha", nameAr: "بنها", countryAr: "مصر", lat: 30.466, lng: 31.1848, method: 5, aliases: "بنها القليوبية القليوبيه شبرا الخيمة الخانكة قليوب banha qalyubia shubra" },
+    { id: "shebin", nameAr: "شبين الكوم", countryAr: "مصر", lat: 30.5526, lng: 31.0101, method: 5, aliases: "شبين المنوفية المنوفيه منوف اشمون قويسنا السادات shebin monufia" },
+    { id: "damanhur", nameAr: "دمنهور", countryAr: "مصر", lat: 31.0341, lng: 30.4682, method: 5, aliases: "دمنهور البحيرة البحيره كفر الدوار رشيد ايتاي البارود damanhur beheira" },
+    { id: "kafr_elsheikh", nameAr: "كفر الشيخ", countryAr: "مصر", lat: 31.1107, lng: 30.9388, method: 5, aliases: "كفرالشيخ دسوق بيلا الحامول kafr el sheikh" },
+    { id: "damietta", nameAr: "دمياط", countryAr: "مصر", lat: 31.4175, lng: 31.8144, method: 5, aliases: "دمياط راس البر دمياط الجديدة فارسكور damietta" },
+    { id: "portsaid", nameAr: "بورسعيد", countryAr: "مصر", lat: 31.2653, lng: 32.3019, method: 5, aliases: "بور سعيد بورفؤاد port said" },
+    { id: "ismailia", nameAr: "الإسماعيلية", countryAr: "مصر", lat: 30.5965, lng: 32.2715, method: 5, aliases: "اسماعيلية اسماعيليه فايد القنطرة ismailia" },
+    { id: "suez", nameAr: "السويس", countryAr: "مصر", lat: 29.9668, lng: 32.5498, method: 5, aliases: "سويس السويس العين السخنة suez" },
+    { id: "fayoum", nameAr: "الفيوم", countryAr: "مصر", lat: 29.3084, lng: 30.8428, method: 5, aliases: "فيوم الفيوم سنورس طامية ابشواي fayoum faiyum" },
+    { id: "banisuef", nameAr: "بني سويف", countryAr: "مصر", lat: 29.0661, lng: 31.0994, method: 5, aliases: "بني سويف بنى سويف الواسطى ناصر ببا الفشن beni suef" },
+    { id: "minya", nameAr: "المنيا", countryAr: "مصر", lat: 28.0871, lng: 30.7618, method: 5, aliases: "منيا المنيا ملوي سمالوط مغاغة بني مزار minya" },
+    { id: "asyut", nameAr: "أسيوط", countryAr: "مصر", lat: 27.1783, lng: 31.1859, method: 5, aliases: "اسيوط اسيوط الجديدة ديروط منفلوط القوصية ابوتيج asyut assiut" },
+    { id: "sohag", nameAr: "سوهاج", countryAr: "مصر", lat: 26.5591, lng: 31.6957, method: 5, aliases: "سوهاج جرجا طما طهطا اخميم البلينا المراغة sohag" },
+    { id: "qena", nameAr: "قنا", countryAr: "مصر", lat: 26.1551, lng: 32.716, method: 5, aliases: "قنا نجع حمادي دشنا قوص قفط qena" },
+    { id: "luxor", nameAr: "الأقصر", countryAr: "مصر", lat: 25.6872, lng: 32.6396, method: 5, aliases: "اقصر الاقصر اسنا ارمنت luxor" },
+    { id: "aswan", nameAr: "أسوان", countryAr: "مصر", lat: 24.0889, lng: 32.8998, method: 5, aliases: "اسوان كوم امبو ادفو دراو نصر النوبة aswan" },
+    { id: "hurghada", nameAr: "الغردقة", countryAr: "مصر", lat: 27.2579, lng: 33.8116, method: 5, aliases: "غردقة غردقه الغردقه البحر الاحمر سفاجا القصير مرسى علم hurghada" },
+    { id: "sharm", nameAr: "شرم الشيخ", countryAr: "مصر", lat: 27.9158, lng: 34.33, method: 5, aliases: "شرم جنوب سيناء الطور دهب نويبع طابا sharm el sheikh" },
+    { id: "arish", nameAr: "العريش", countryAr: "مصر", lat: 31.1321, lng: 33.8033, method: 5, aliases: "عريش العريش شمال سيناء الشيخ زويد بئر العبد arish sinai" },
+    { id: "matrouh", nameAr: "مرسى مطروح", countryAr: "مصر", lat: 31.3543, lng: 27.2373, method: 5, aliases: "مطروح مرسى مطروح مرسي مطروح العلمين الحمام الساحل سيوة matrouh" },
+    { id: "kharga", nameAr: "الخارجة", countryAr: "مصر", lat: 25.439, lng: 30.5586, method: 5, aliases: "خارجة الخارجه الوادي الجديد الداخلة الفرافرة kharga" },
+
+    // ── السعودية ──
+    { id: "makkah", nameAr: "مكة المكرمة", countryAr: "السعودية", lat: 21.4225, lng: 39.8262, method: 4, aliases: "مكه الحرم makkah mecca saudi ksa" },
+    { id: "madinah", nameAr: "المدينة المنورة", countryAr: "السعودية", lat: 24.4672, lng: 39.6111, method: 4, aliases: "المدينه مدينه طيبة يثرب madinah medina ksa" },
+    { id: "riyadh", nameAr: "الرياض", countryAr: "السعودية", lat: 24.7136, lng: 46.6753, method: 4, aliases: "رياض الخرج الدرعية riyadh saudi ksa" },
+    { id: "jeddah", nameAr: "جدة", countryAr: "السعودية", lat: 21.4858, lng: 39.1925, method: 4, aliases: "جده عروس البحر jeddah ksa" },
+    { id: "dammam", nameAr: "الدمام", countryAr: "السعودية", lat: 26.4207, lng: 50.0888, method: 4, aliases: "دمام الشرقية القطيف الجبيل dammam ksa" },
+    { id: "khobar", nameAr: "الخبر", countryAr: "السعودية", lat: 26.2172, lng: 50.1971, method: 4, aliases: "الخبر الظهران الدمام khobar dhahran ksa" },
+    { id: "taif", nameAr: "الطائف", countryAr: "السعودية", lat: 21.2703, lng: 40.4158, method: 4, aliases: "الطايف طائف taif ksa" },
+    { id: "abha", nameAr: "أبها", countryAr: "السعودية", lat: 18.2164, lng: 42.5053, method: 4, aliases: "ابها عسير خميس مشيط abha ksa" },
+    { id: "tabuk", nameAr: "تبوك", countryAr: "السعودية", lat: 28.3835, lng: 36.5662, method: 4, aliases: "تبوك تبوكة tabuk ksa" },
+    { id: "buraidah", nameAr: "بريدة", countryAr: "السعودية", lat: 26.326, lng: 43.975, method: 4, aliases: "بريده القصيم عنيزة buraidah qassim ksa" },
+    { id: "hail", nameAr: "حائل", countryAr: "السعودية", lat: 27.5114, lng: 41.7208, method: 4, aliases: "حايل حائل hail ksa" },
+    { id: "hofuf", nameAr: "الأحساء", countryAr: "السعودية", lat: 25.38, lng: 49.5888, method: 4, aliases: "الاحساء الهفوف المبرز ahsa hofuf ksa" },
+    { id: "yanbu", nameAr: "ينبع", countryAr: "السعودية", lat: 24.0232, lng: 38.19, method: 4, aliases: "ينبع البحر الصناعية yanbu ksa" },
+    { id: "jazan", nameAr: "جازان", countryAr: "السعودية", lat: 16.8894, lng: 42.5706, method: 4, aliases: "جيزان جازان صبيا jazan jizan ksa" },
+    { id: "najran", nameAr: "نجران", countryAr: "السعودية", lat: 17.5656, lng: 44.2289, method: 4, aliases: "نجران najran ksa" },
+
+    // ── الإمارات والخليج ──
+    { id: "dubai", nameAr: "دبي", countryAr: "الإمارات", lat: 25.2048, lng: 55.2708, method: 16, aliases: "الامارات دبى dubai uae" },
+    { id: "abudhabi", nameAr: "أبو ظبي", countryAr: "الإمارات", lat: 24.4539, lng: 54.3773, method: 16, aliases: "ابوظبي ابوظبى abu dhabi uae" },
+    { id: "sharjah", nameAr: "الشارقة", countryAr: "الإمارات", lat: 25.3463, lng: 55.4209, method: 16, aliases: "الشارقه الامارات sharjah uae" },
+    { id: "ajman", nameAr: "عجمان", countryAr: "الإمارات", lat: 25.4052, lng: 55.5136, method: 16, aliases: "عجمان الامارات ajman uae" },
+    { id: "alain", nameAr: "العين", countryAr: "الإمارات", lat: 24.1302, lng: 55.8023, method: 16, aliases: "العين الامارات al ain uae" },
+    { id: "rak", nameAr: "رأس الخيمة", countryAr: "الإمارات", lat: 25.8007, lng: 55.9762, method: 16, aliases: "راس الخيمه الفجيرة ام القيوين ras al khaimah uae" },
+    { id: "kuwait", nameAr: "مدينة الكويت", countryAr: "الكويت", lat: 29.3759, lng: 47.9774, method: 9, aliases: "الكويت حولي السالمية الجهراء الأحمدي kuwait" },
+    { id: "doha", nameAr: "الدوحة", countryAr: "قطر", lat: 25.2854, lng: 51.531, method: 10, aliases: "دوحه الدوحه قطر الوكرة الخور doha qatar" },
+    { id: "manama", nameAr: "المنامة", countryAr: "البحرين", lat: 26.2285, lng: 50.586, method: 8, aliases: "منامه المنامه البحرين المحرق الرفاع manama bahrain" },
+    { id: "muscat", nameAr: "مسقط", countryAr: "عُمان", lat: 23.588, lng: 58.3829, method: 8, aliases: "عمان مسقط السيب صحار نزوى muscat oman" },
+    { id: "salalah", nameAr: "صلالة", countryAr: "عُمان", lat: 17.0151, lng: 54.0924, method: 8, aliases: "صلاله ظفار عمان salalah oman" },
+
+    // ── الشام والعراق واليمن ──
+    { id: "amman", nameAr: "عمّان", countryAr: "الأردن", lat: 31.9454, lng: 35.9284, method: 23, aliases: "عمان الاردن الأردن السلط مادبا amman jordan" },
+    { id: "irbid", nameAr: "إربد", countryAr: "الأردن", lat: 32.5568, lng: 35.8469, method: 23, aliases: "اربد الاردن المفرق جرش عجلون irbid jordan" },
+    { id: "zarqa", nameAr: "الزرقاء", countryAr: "الأردن", lat: 32.0728, lng: 36.088, method: 23, aliases: "الزرقاء الاردن العقبة الكرك zarqa jordan" },
+    { id: "jerusalem", nameAr: "القدس", countryAr: "فلسطين", lat: 31.7683, lng: 35.2137, method: 23, aliases: "الاقصى فلسطين القدس الشريف بيت لحم رام الله الخليل نابلس jerusalem palestine" },
+    { id: "gaza", nameAr: "غزة", countryAr: "فلسطين", lat: 31.5017, lng: 34.4668, method: 5, aliases: "غزه فلسطين خان يونس رفح دير البلح جباليا gaza" },
+    { id: "damascus", nameAr: "دمشق", countryAr: "سوريا", lat: 33.5138, lng: 36.2765, method: 3, aliases: "سوريا الشام دمشق حمص حماة اللاذقية damascus syria" },
+    { id: "aleppo", nameAr: "حلب", countryAr: "سوريا", lat: 36.2021, lng: 37.1343, method: 3, aliases: "حلب الشهباء سوريا ادلب aleppo syria" },
+    { id: "beirut", nameAr: "بيروت", countryAr: "لبنان", lat: 33.8938, lng: 35.5018, method: 3, aliases: "لبنان طرابلس صيدا صور بعلبك beirut lebanon" },
+    { id: "baghdad", nameAr: "بغداد", countryAr: "العراق", lat: 33.3152, lng: 44.3661, method: 3, aliases: "العراق بغداد الكرخ الرصافة كربلاء النجف الحلة baghdad iraq" },
+    { id: "basra", nameAr: "البصرة", countryAr: "العراق", lat: 30.5085, lng: 47.7804, method: 3, aliases: "البصره العراق الناصرية العمارة basra iraq" },
+    { id: "erbil", nameAr: "أربيل", countryAr: "العراق", lat: 36.1911, lng: 44.0092, method: 3, aliases: "اربيل السليمانية دهوك كركوك العراق erbil iraq" },
+    { id: "mosul", nameAr: "الموصل", countryAr: "العراق", lat: 36.335, lng: 43.1189, method: 3, aliases: "الموصل نينوى العراق mosul iraq" },
+    { id: "sanaa", nameAr: "صنعاء", countryAr: "اليمن", lat: 15.3694, lng: 44.191, method: 4, aliases: "اليمن صنعاء الحديدة اب ذمار sanaa yemen" },
+    { id: "aden", nameAr: "عدن", countryAr: "اليمن", lat: 12.7855, lng: 45.0187, method: 4, aliases: "عدن اليمن تعز حضرموت المكلا aden yemen" },
+
+    // ── وادي النيل والمغرب العربي ──
+    { id: "khartoum", nameAr: "الخرطوم", countryAr: "السودان", lat: 15.5007, lng: 32.5599, method: 5, aliases: "السودان ام درمان بحري بورتسودان ود مدني khartoum sudan" },
+    { id: "tripoli", nameAr: "طرابلس", countryAr: "ليبيا", lat: 32.8872, lng: 13.1913, method: 5, aliases: "ليبيا مصراتة الزاوية طرابلس الغرب tripoli libya" },
+    { id: "benghazi", nameAr: "بنغازي", countryAr: "ليبيا", lat: 32.1194, lng: 20.0868, method: 5, aliases: "بنغازي بنغازى البيضاء درنة ليبيا benghazi libya" },
+    { id: "tunis", nameAr: "تونس", countryAr: "تونس", lat: 36.8065, lng: 10.1815, method: 18, aliases: "تونس القيروان بنزرت نابل tunis tunisia" },
+    { id: "sfax", nameAr: "صفاقس", countryAr: "تونس", lat: 34.7406, lng: 10.7603, method: 18, aliases: "صفاقس سوسة المنستير تونس sfax tunisia" },
+    { id: "algiers", nameAr: "الجزائر", countryAr: "الجزائر", lat: 36.7538, lng: 3.0588, method: 19, aliases: "الجزائر العاصمة البليدة تيزي وزو بجاية algiers algeria" },
+    { id: "oran", nameAr: "وهران", countryAr: "الجزائر", lat: 35.6971, lng: -0.6308, method: 19, aliases: "وهران تلمسان سيدي بلعباس الجزائر oran algeria" },
+    { id: "constantine", nameAr: "قسنطينة", countryAr: "الجزائر", lat: 36.365, lng: 6.6147, method: 19, aliases: "قسنطينه عنابة سطيف باتنة الجزائر constantine algeria" },
+    { id: "casablanca", nameAr: "الدار البيضاء", countryAr: "المغرب", lat: 33.5731, lng: -7.5898, method: 21, aliases: "المغرب كازابلانكا كازا المحمدية الجديدة casablanca morocco" },
+    { id: "rabat", nameAr: "الرباط", countryAr: "المغرب", lat: 34.0209, lng: -6.8416, method: 21, aliases: "المغرب سلا القنيطرة مكناس rabat morocco" },
+    { id: "marrakesh", nameAr: "مراكش", countryAr: "المغرب", lat: 31.6295, lng: -7.9811, method: 21, aliases: "مراكش اكادير اغادير الصويرة المغرب marrakesh morocco" },
+    { id: "fez", nameAr: "فاس", countryAr: "المغرب", lat: 34.0181, lng: -5.0078, method: 21, aliases: "فاس طنجة تطوان وجدة المغرب fez tangier morocco" },
+    { id: "nouakchott", nameAr: "نواكشوط", countryAr: "موريتانيا", lat: 18.0735, lng: -15.9582, method: 18, aliases: "موريتانيا انواكشوط nouakchott mauritania" },
+
+    // ── مدن عالمية ──
+    { id: "istanbul", nameAr: "إسطنبول", countryAr: "تركيا", lat: 41.0082, lng: 28.9784, method: 13, aliases: "تركيا اسطنبول القسطنطينية انقرة بورصة istanbul turkey ankara" },
+    { id: "london", nameAr: "لندن", countryAr: "المملكة المتحدة", lat: 51.5074, lng: -0.1278, method: 3, aliases: "بريطانيا انجلترا برمنغهام مانشستر london uk england" },
+    { id: "paris", nameAr: "باريس", countryAr: "فرنسا", lat: 48.8566, lng: 2.3522, method: 3, aliases: "فرنسا مارسيليا ليون paris france" },
+    { id: "berlin", nameAr: "برلين", countryAr: "ألمانيا", lat: 52.52, lng: 13.405, method: 3, aliases: "المانيا ميونخ فرانكفورت هامبورغ berlin germany" },
+    { id: "amsterdam", nameAr: "أمستردام", countryAr: "هولندا", lat: 52.3676, lng: 4.9041, method: 3, aliases: "هولندا روتردام لاهاي amsterdam netherlands" },
+    { id: "newyork", nameAr: "نيويورك", countryAr: "الولايات المتحدة", lat: 40.7128, lng: -74.006, method: 2, aliases: "امريكا شيكاغو لوس انجلوس هيوستن ديترويت new york usa" },
+    { id: "toronto", nameAr: "تورنتو", countryAr: "كندا", lat: 43.6532, lng: -79.3832, method: 2, aliases: "كندا مونتريال اوتاوا فانكوفر toronto canada" },
+    { id: "kualalumpur", nameAr: "كوالالمبور", countryAr: "ماليزيا", lat: 3.139, lng: 101.6869, method: 3, aliases: "ماليزيا كوالالمبور kuala lumpur malaysia" },
+    { id: "jakarta", nameAr: "جاكرتا", countryAr: "إندونيسيا", lat: -6.2088, lng: 106.8456, method: 3, aliases: "اندونيسيا جاكرتا jakarta indonesia" },
+    { id: "karachi", nameAr: "كراتشي", countryAr: "باكستان", lat: 24.8607, lng: 67.0011, method: 1, aliases: "باكستان لاهور اسلام اباد karachi lahore pakistan" },
   ];
 
   const DEFAULT_OFFSETS = { Fajr: 0, Dhuhr: 0, Asr: 0, Maghrib: 0, Isha: 0 };
@@ -538,13 +604,58 @@
     };
   }
 
+  let _citySearchIndex = null;
+
+  function _getCitySearchIndex() {
+    if (_citySearchIndex) return _citySearchIndex;
+    _citySearchIndex = PRESET_CITIES.map((city) => {
+      const nameNorm = normalizeArabic(city.nameAr);
+      const nameNoAl = nameNorm.startsWith("ال") ? nameNorm.slice(2) : nameNorm;
+      const countryNorm = normalizeArabic(city.countryAr);
+      const hayNorm = `${nameNorm} ${countryNorm} ${normalizeArabic(city.aliases || "")}`;
+      return { city, nameNorm, nameNoAl, countryNorm, hayNorm };
+    });
+    return _citySearchIndex;
+  }
+
   function searchPresetCities(query) {
     const q = normalizeArabic(query);
     if (!q) return PRESET_CITIES;
-    return PRESET_CITIES.filter((city) => {
-      const hay = normalizeArabic(`${city.nameAr} ${city.countryAr} ${city.aliases || ""}`);
-      return hay.includes(q);
-    });
+    const qNoAl = q.startsWith("ال") ? q.slice(2) : q;
+    const terms = q.includes(" ") ? q.split(/\s+/).filter(Boolean) : null;
+    const index = _getCitySearchIndex();
+
+    const buckets = [[], [], [], []];
+    for (let i = 0; i < index.length; i++) {
+      const entry = index[i];
+      if (terms) {
+        let allMatch = true;
+        for (let t = 0; t < terms.length; t++) {
+          if (!entry.hayNorm.includes(terms[t])) {
+            allMatch = false;
+            break;
+          }
+        }
+        if (!allMatch) continue;
+      } else if (!entry.hayNorm.includes(q)) {
+        continue;
+      }
+
+      if (entry.nameNorm === q || entry.nameNoAl === qNoAl) {
+        buckets[0].push(entry.city);
+      } else if (
+        entry.nameNorm.startsWith(q) ||
+        (qNoAl && entry.nameNoAl.startsWith(qNoAl))
+      ) {
+        buckets[1].push(entry.city);
+      } else if (entry.nameNorm.includes(q) || (qNoAl && entry.nameNoAl.includes(qNoAl))) {
+        buckets[2].push(entry.city);
+      } else {
+        buckets[3].push(entry.city);
+      }
+    }
+
+    return buckets[0].concat(buckets[1], buckets[2], buckets[3]);
   }
 
   // --------------------------------------------------------------------------

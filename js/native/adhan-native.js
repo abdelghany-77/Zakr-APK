@@ -1358,14 +1358,24 @@
     }
   }
 
-  function renderSettingsCityList(query) {
+  var _settingsCityLastKey = null;
+  var _settingsCityFilterHandle = 0;
+
+  function renderSettingsCityList(query, force) {
     var listEl = document.getElementById("prayerCityResultsList");
     if (!listEl || !global.TazkeerUtils) return;
     var cfg = getPrayerCalcConfig();
     var selectedId = cfg.manualCity ? cfg.manualCity.id : null;
-    var matches = global.TazkeerUtils.searchPresetCities(query).slice(0, 12);
+    var normQuery = global.TazkeerUtils.normalizeArabic(query);
+    var cacheKey = normQuery + "|" + (selectedId || "");
+    if (!force && _settingsCityLastKey === cacheKey) return;
+    _settingsCityLastKey = cacheKey;
+
+    var limit = normQuery ? 18 : 12;
+    var matches = global.TazkeerUtils.searchPresetCities(query).slice(0, limit);
     if (!matches.length) {
       listEl.innerHTML = '<div class="prayer-city-empty">لا توجد مدينة مطابقة لبحثك</div>';
+      listEl.scrollTop = 0;
       return;
     }
     listEl.innerHTML = matches
@@ -1387,6 +1397,22 @@
         );
       })
       .join("");
+    listEl.scrollTop = 0;
+  }
+
+  function queueSettingsCityFilter(query) {
+    if (_settingsCityFilterHandle && global.cancelAnimationFrame) {
+      global.cancelAnimationFrame(_settingsCityFilterHandle);
+      _settingsCityFilterHandle = 0;
+    }
+    if (!query || !global.requestAnimationFrame) {
+      renderSettingsCityList(query);
+      return;
+    }
+    _settingsCityFilterHandle = global.requestAnimationFrame(function () {
+      _settingsCityFilterHandle = 0;
+      renderSettingsCityList(query);
+    });
   }
 
   function applyPrayerCalcChange(patch, toastMsg) {
@@ -2202,6 +2228,7 @@
     selectManualCity: selectManualCity,
     useAutoLocation: useAutoLocation,
     renderSettingsCityList: renderSettingsCityList,
+    queueSettingsCityFilter: queueSettingsCityFilter,
     testNow: testAdhanNow,
     testFajr: testFajrAdhan,
     stopPlayback: stopPlayback,

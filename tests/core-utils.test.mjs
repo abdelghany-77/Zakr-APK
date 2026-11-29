@@ -167,4 +167,10 @@ test("TazkeerUtils unifies prayer calculation method, offsets, and city search",
   assert.match(qs.queryString, /school=1/);
   const matches = utils.searchPresetCities("مكه");
   assert.ok(matches.some((c) => c.id === "makkah"));
+  const tantaMatches = utils.searchPresetCities("طنطا");
+  assert.equal(tantaMatches[0].id, "tanta");
+  const damiettaMatches = utils.searchPresetCities("دمياط");
+  assert.equal(damiettaMatches[0].id, "damietta");
+  const prefixMatches = utils.searchPresetCities("قاهر");
+  assert.equal(prefixMatches[0].id, "cairo");
 });

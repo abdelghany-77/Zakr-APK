@@ -317,7 +317,8 @@ function updateRemindersStrip(now) {
         ? window.TazkeerUtils.formatArabicCount(n, "day")
         : formatDaysAfter(n);
     if (ramadan.inRamadan) {
-      ramadanValueEl.textContent = `متبقٍّ ${fmtDays(ramadan.daysLeft)}`;
+      ramadanValueEl.textContent =
+        ramadan.daysLeft === 0 ? "آخر يوم من رمضان" : `متبقٍّ ${fmtDays(ramadan.daysLeft)}`;
     } else if (ramadan.target) {
       ramadanValueEl.textContent = `بعد ${formatDaysAfter(ramadan.daysLeft)}`;
     } else {
@@ -330,8 +331,10 @@ function updateRemindersStrip(now) {
       : Math.max(8, Math.min(100, ((354 - ramadan.daysLeft) / 354) * 100));
     ramadanBarEl.style.width = pct.toFixed(1) + "%";
   }
-  if (targetLabelEl && ramadan.target) {
-    targetLabelEl.textContent = "متوقع: " + formatHijriDateLong(ramadan.target);
+  if (targetLabelEl) {
+    targetLabelEl.textContent = ramadan.target
+      ? "متوقع: " + formatHijriDateLong(ramadan.target)
+      : "";
   }
 
   // ── Fasting chip ──
@@ -932,7 +935,7 @@ function buildRemindersSheetHtml(tab, atDate) {
         <div class="pt-rsheet-focus__heading">
           <div>
             <h3>رمضان ${toArabicDigits(getHijriDate(ramadan.target || now).year)}</h3>
-            <p>${ramadan.inRamadan ? "اليوم من رمضان · يتجدد العداد مع بداية اليوم التالي" : "الموعد المتوقع " + formatGregorianDateLong(ramadan.target) + " · التاريخ متوقع فلكيًا وقد يتغيّر يومًا حسب الرؤية"}</p>
+            <p>${ramadan.inRamadan ? `اليوم ${toArabicDigits(ramadan.day)} من رمضان · يتجدد العدّاد يومياً عند منتصف الليل` : "الموعد المتوقع " + formatGregorianDateLong(ramadan.target) + " · التاريخ متوقع فلكيًا وقد يتغيّر يومًا حسب الرؤية"}</p>
           </div>
           <span class="pt-rsheet-focus__moon"><i class="fas fa-moon"></i></span>
         </div>
@@ -950,7 +953,7 @@ function buildRemindersSheetHtml(tab, atDate) {
             <span>دقيقة</span>
           </div>
         </div>
-        <p class="pt-rsheet-focus__dua">اللهم بلّغنا رمضان</p>
+        <p class="pt-rsheet-focus__dua">${ramadan.inRamadan ? "اللهم تقبّل صيامنا وقيامنا وأعنّا على طاعتك" : "اللهم بلّغنا رمضان"}</p>
       </div>`
     : "";
 

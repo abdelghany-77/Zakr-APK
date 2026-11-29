@@ -374,6 +374,12 @@ main,
   backdrop-filter: blur(12px);
 }
 
+/* Suspend GPU backdrop blur under open modals/sheets for crisp keyboard typing */
+body.modal-open .bottom-nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 /* Always honor immersive reader hide state (Mushaf & Prophets reader) */
 .bottom-nav.hidden,
 .bottom-nav[style*="display: none"] {
@@ -784,10 +790,12 @@ body.light-mode .app-update-modal-btn--primary {
 .loc-city-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 7px;
-  max-height: 156px;
+  height: 156px;
   overflow-y: auto;
   padding-bottom: 2px;
+  contain: layout style;
 }
 
 .loc-city-option {

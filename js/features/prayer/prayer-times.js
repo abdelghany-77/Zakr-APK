@@ -217,12 +217,21 @@ function checkAndPreloadNextMonthCalendar(lat, lng, today, cityName) {
 }
 
 // ── Location permission & manual city picker modal handlers ──
-function renderLocationModalCities(query) {
+let _locCityLastQuery = null;
+let _locCityFilterHandle = 0;
+
+function renderLocationModalCities(query, force) {
   const listEl = document.getElementById("locModalCityList");
   if (!listEl || !window.TazkeerUtils) return;
-  const matches = window.TazkeerUtils.searchPresetCities(query).slice(0, 10);
+  const normQuery = window.TazkeerUtils.normalizeArabic(query);
+  if (!force && _locCityLastQuery === normQuery) return;
+  _locCityLastQuery = normQuery;
+
+  const limit = normQuery ? 18 : 12;
+  const matches = window.TazkeerUtils.searchPresetCities(query).slice(0, limit);
   if (!matches.length) {
     listEl.innerHTML = '<div class="prayer-city-empty">لا توجد مدينة مطابقة</div>';
+    listEl.scrollTop = 0;
     return;
   }
   listEl.innerHTML = matches
@@ -234,6 +243,22 @@ function renderLocationModalCities(query) {
       </button>`,
     )
     .join("");
+  listEl.scrollTop = 0;
+}
+
+function queueLocationModalCityFilter(query) {
+  if (_locCityFilterHandle) {
+    cancelAnimationFrame(_locCityFilterHandle);
+    _locCityFilterHandle = 0;
+  }
+  if (!query) {
+    renderLocationModalCities("");
+    return;
+  }
+  _locCityFilterHandle = requestAnimationFrame(function () {
+    _locCityFilterHandle = 0;
+    renderLocationModalCities(query);
+  });
 }
 
 function selectManualCityFromModal(cityId) {
@@ -255,7 +280,9 @@ function selectManualCityFromModal(cityId) {
 function showLocationPermissionModal() {
   const modal = document.getElementById("locationPermissionModal");
   if (!modal) return;
-  renderLocationModalCities("");
+  const searchInput = document.getElementById("locModalCitySearch");
+  if (searchInput) searchInput.value = "";
+  renderLocationModalCities("", true);
   modal.classList.add("is-open");
   if (window.AppRouter) {
     window.AppRouter.pushModal("locationPermissionModal", closeLocationPermissionModal);
@@ -299,6 +326,7 @@ function applyPrayerSettingsAndRefresh() {
 }
 
 window.renderLocationModalCities = renderLocationModalCities;
+window.queueLocationModalCityFilter = queueLocationModalCityFilter;
 window.selectManualCityFromModal = selectManualCityFromModal;
 window.showLocationPermissionModal = showLocationPermissionModal;
 window.closeLocationPermissionModal = closeLocationPermissionModal;

@@ -537,10 +537,12 @@
 #adhanModal .prayer-city-chips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 7px;
-  max-height: 154px;
+  height: 140px;
   overflow-y: auto;
   padding-top: 2px;
+  contain: layout style;
 }
 
 #adhanModal .prayer-city-chip {
@@ -940,7 +942,7 @@
 }
 
 #adhanModal .prayer-city-chips {
-  max-height: 120px;
+  height: 120px;
 }
 
 /* ── In-App Privacy Policy Bottom Sheet (#privacyPolicyModal) ────────────── */
