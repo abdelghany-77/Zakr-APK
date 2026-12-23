@@ -1196,6 +1196,11 @@ function renderQuranHome() {
       progressPct >= 100 ||
       (khatmahState.totalPagesRead || 0) >= totalPages);
 
+  const activeWorkspaceMode =
+    window.TazkeerQuranData && typeof window.TazkeerQuranData.getSavedMode === "function"
+      ? window.TazkeerQuranData.getSavedMode()
+      : "reading";
+
   let html = `<div class="pt-page pt-quran">
 
     <div class="pt-topbar">
@@ -1204,11 +1209,43 @@ function renderQuranHome() {
         <span class="pt-sub">${formatQuranCount(TOTAL_QURAN_PAGES, "page")} — ${formatQuranCount(SURAH_DATA.length, "surah")}</span>
       </div>
       <div class="pt-topbar__actions">
-        <button class="pt-iconbtn" onclick="switchQuranListTab('bookmarks')" title="المحفوظات" aria-label="المحفوظات">
+        <button class="pt-iconbtn" onclick="switchQuranWorkspaceMode('reading'); switchQuranListTab('bookmarks')" title="المحفوظات" aria-label="المحفوظات">
           <i class="fas fa-bookmark"></i>
         </button>
       </div>
     </div>
+
+    <!-- Clear Primary Mode Selector: Reading & Khatmah vs Hifz & Memorization -->
+    <div class="qh-mode-switcher" role="tablist" aria-label="وضع القرآن الكريم">
+      <button class="qh-mode-btn${activeWorkspaceMode === "reading" ? " is-active" : ""}" role="tab" aria-selected="${activeWorkspaceMode === "reading"}" data-qmode="reading" onclick="switchQuranWorkspaceMode('reading')">
+        <i class="fas fa-book-quran"></i>
+        <span>القراءة والختمة</span>
+      </button>
+      <button class="qh-mode-btn${activeWorkspaceMode === "hifz" ? " is-active" : ""}" role="tab" aria-selected="${activeWorkspaceMode === "hifz"}" data-qmode="hifz" onclick="switchQuranWorkspaceMode('hifz')">
+        <i class="fas fa-graduation-cap"></i>
+        <span>الحفظ والتسميع</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Audio Library & Revision Planner Quick Modules -->
+    <div class="qh-subnav-strip" role="navigation" aria-label="أدوات القرآن المتقدمة">
+      <button class="qh-subnav-btn${activeWorkspaceMode === "audio" ? " is-active" : ""}" data-qmode="audio" onclick="switchQuranWorkspaceMode('audio')">
+        <i class="fas fa-headphones"></i>
+        <span>المكتبة الصوتية</span>
+      </button>
+      <button class="qh-subnav-btn${activeWorkspaceMode === "planner" ? " is-active" : ""}" data-qmode="planner" onclick="switchQuranWorkspaceMode('planner')">
+        <i class="fas fa-calendar-check"></i>
+        <span>خطة الحفظ</span>
+      </button>
+    </div>
+
+    <!-- Module Hosts (Isolated from Reading & Khatmah) -->
+    <div id="qhHifzReaderHost" class="${activeWorkspaceMode === "hifz" ? "" : "hidden"}"></div>
+    <div id="qhAudioLibraryHost" class="${activeWorkspaceMode === "audio" ? "" : "hidden"}"></div>
+    <div id="qhPlannerHost" class="${activeWorkspaceMode === "planner" ? "" : "hidden"}"></div>
+
+    <!-- Existing Reading & Khatmah Module (100% Preserved) -->
+    <div id="quranReadingWorkspace" class="${activeWorkspaceMode === "reading" ? "" : "hidden"}" style="display:${activeWorkspaceMode === "reading" ? "flex" : "none"};flex-direction:column;gap:14px">
 
     <!-- Continue reading hero -->
     <div class="pt-qhero">
@@ -1379,6 +1416,8 @@ function renderQuranHome() {
       <p>لا توجد سورة تطابق البحث</p>
     </div>
 
+    </div><!-- /#quranReadingWorkspace -->
+
   </div>`;
 
   container.innerHTML = html;
@@ -1389,6 +1428,71 @@ function renderQuranHome() {
   }
 
   checkOfflineQuranStatus();
+
+  if (activeWorkspaceMode !== "reading") {
+    switchQuranWorkspaceMode(activeWorkspaceMode);
+  }
+}
+
+/**
+ * Switch seamlessly between the 4 independent Quran ecosystem modules:
+ * 'reading' (default), 'hifz', 'audio', 'planner'.
+ */
+function switchQuranWorkspaceMode(mode) {
+  const validMode =
+    mode === "hifz" || mode === "audio" || mode === "planner" ? mode : "reading";
+
+  if (window.TazkeerQuranData && typeof window.TazkeerQuranData.saveMode === "function") {
+    window.TazkeerQuranData.saveMode(validMode);
+  }
+
+  // Ensure Quran home container exists if we came from Khatmah dashboard or reader
+  if (!document.getElementById("quranReadingWorkspace")) {
+    renderQuranHome();
+    return;
+  }
+
+  const readingEl = document.getElementById("quranReadingWorkspace");
+  const hifzEl = document.getElementById("qhHifzReaderHost");
+  const audioEl = document.getElementById("qhAudioLibraryHost");
+  const plannerEl = document.getElementById("qhPlannerHost");
+
+  if (readingEl) {
+    readingEl.classList.toggle("hidden", validMode !== "reading");
+    readingEl.style.display = validMode === "reading" ? "flex" : "none";
+  }
+  if (hifzEl) hifzEl.classList.toggle("hidden", validMode !== "hifz");
+  if (audioEl) audioEl.classList.toggle("hidden", validMode !== "audio");
+  if (plannerEl) plannerEl.classList.toggle("hidden", validMode !== "planner");
+
+  document.querySelectorAll("[data-qmode]").forEach((btn) => {
+    const active = btn.getAttribute("data-qmode") === validMode;
+    btn.classList.toggle("is-active", active);
+    if (btn.getAttribute("role") === "tab") {
+      btn.setAttribute("aria-selected", String(active));
+    }
+  });
+
+  if (validMode === "hifz" && window.TazkeerQuranHifz && hifzEl) {
+    window.TazkeerQuranHifz.renderHifzView(hifzEl);
+  } else if (validMode === "audio" && window.TazkeerQuranDownloads && audioEl) {
+    if (window.TazkeerQuranData) {
+      window.TazkeerQuranData.ensureLoaded()
+        .then(() => window.TazkeerQuranDownloads.syncAllReciters())
+        .then(() => window.TazkeerQuranDownloads.renderAudioLibraryView(audioEl))
+        .catch(() => window.TazkeerQuranDownloads.renderAudioLibraryView(audioEl));
+    } else {
+      window.TazkeerQuranDownloads.renderAudioLibraryView(audioEl);
+    }
+  } else if (validMode === "planner" && window.TazkeerQuranPlanner && plannerEl) {
+    if (window.TazkeerQuranData) {
+      window.TazkeerQuranData.ensureLoaded()
+        .then(() => window.TazkeerQuranPlanner.renderPlannerView(plannerEl))
+        .catch(() => window.TazkeerQuranPlanner.renderPlannerView(plannerEl));
+    } else {
+      window.TazkeerQuranPlanner.renderPlannerView(plannerEl);
+    }
+  }
 }
 
 /**

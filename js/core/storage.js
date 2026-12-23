@@ -386,6 +386,9 @@
             if (typeof global.updateWeeklyChart === "function") global.updateWeeklyChart();
             if (typeof global.updateProfileTab === "function") global.updateProfileTab();
             if (typeof global.loadKhatmahState === "function") global.loadKhatmahState();
+            if (global.TazkeerQuranPlanner && typeof global.TazkeerQuranPlanner.reloadFromStorage === "function") {
+              global.TazkeerQuranPlanner.reloadFromStorage();
+            }
           } catch (stErr) {
             console.warn("[SafeStorage] Live state refresh error:", stErr);
           }

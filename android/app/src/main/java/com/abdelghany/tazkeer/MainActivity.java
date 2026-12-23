@@ -17,6 +17,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.abdelghany.tazkeer.adhan.AdhanPlaybackService;
 import com.abdelghany.tazkeer.adhan.AdhanSchedulerPlugin;
+import com.abdelghany.tazkeer.quran.QuranAudioPlugin;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
 
@@ -81,6 +82,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         pendingDeepLinkUrl = extractDeepLink(getIntent());
         registerPlugin(AdhanSchedulerPlugin.class);
+        registerPlugin(QuranAudioPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Enable modern Edge-to-Edge window layout (app background extends behind system bars)

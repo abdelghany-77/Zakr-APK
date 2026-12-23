@@ -9,7 +9,7 @@
     "dev": "node scripts/dev-server.mjs",
     "start": "node scripts/dev-server.mjs",
     "build": "node scripts/prepare-www.mjs",
-    "test": "node --test tests/core-utils.test.mjs tests/storage-atomic.test.mjs tests/features-math.test.mjs",
+    "test": "node --test tests/core-utils.test.mjs tests/storage-atomic.test.mjs tests/features-math.test.mjs tests/quran-ecosystem.test.mjs",
     "sync": "npm run build && cap sync android",
     "copy": "npm run build && cap copy android",
     "open:android": "npx cap open android",

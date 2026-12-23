@@ -104,6 +104,17 @@
             android:foregroundServiceType="mediaPlayback"
             android:stopWithTask="false" />
 
+        <!-- AndroidX Media3 MediaSessionService for background Quran playback & lock-screen controls -->
+        <service
+            android:name=".quran.QuranPlaybackService"
+            android:enabled="true"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
         <!-- Home Screen Widget (Next Prayer + Countdown + Daily Dhikr) -->
         <receiver
             android:name=".widget.TazkeerPrayerWidget"

@@ -1,5 +1,6 @@
-const CACHE_NAME = "tazkeer-v12.9.1";
+const CACHE_NAME = "tazkeer-v13.0.0";
 const QURAN_CACHE_NAME = "tazkeer-quran-pages-v1";
+const QURAN_AUDIO_CACHE_NAME = "tazkeer-quran-audio-v1";
 const PROPHETS_CACHE_NAME = "tazkeer-prophets-v1";
 const API_CACHE_NAME = "tazkeer-api-v1";
 
@@ -19,6 +20,7 @@ const CORE_LOCAL_ASSETS = [
   "./css/pages/home.css",
   "./css/pages/azkar.css",
   "./css/pages/quran.css",
+  "./css/pages/quran-hifz.css",
   "./css/pages/prophets.css",
   "./css/pages/profile.css",
   "./css/pages/settings-modal.css",
@@ -45,6 +47,12 @@ const CORE_LOCAL_ASSETS = [
   "./dailyDuas.js",
   "./script.js",
   "./quran.js",
+  "./js/features/quran/quran-data.js",
+  "./js/features/quran/quran-audio.js",
+  "./js/features/quran/quran-downloads.js",
+  "./js/features/quran/quran-planner.js",
+  "./js/features/quran/quran-hifz.js",
+  "./data/quran-uthmani.json",
   "./prophets.js",
   "./data/prophets-index.json",
   "./images/pattern.svg",
@@ -92,6 +100,15 @@ self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
+
+  // Never auto-cache external Quran audio MP3 streams in the app shell cache;
+  // explicit offline downloads are managed exclusively inside QURAN_AUDIO_CACHE_NAME.
+  if (
+    url.hostname.includes("everyayah.com") ||
+    url.pathname.endsWith(".mp3")
+  ) {
+    return;
+  }
 
   // Dedicated cache strategy for Quran page images
   if (
@@ -220,6 +237,7 @@ self.addEventListener("activate", function (event) {
             if (
               cacheName !== CACHE_NAME &&
               cacheName !== QURAN_CACHE_NAME &&
+              cacheName !== QURAN_AUDIO_CACHE_NAME &&
               cacheName !== PROPHETS_CACHE_NAME &&
               cacheName !== API_CACHE_NAME
             ) {
